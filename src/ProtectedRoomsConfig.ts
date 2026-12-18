@@ -18,7 +18,7 @@ import AwaitLock from "await-lock";
 import { extractRequestError, LogService, Permalinks } from "@vector-im/matrix-bot-sdk";
 import { IConfig } from "./config";
 import { MatrixSendClient } from "./MatrixEmitter";
-import { getJoinedRoomsWithBackoff } from "./utils";
+import { getJoinedRoomsWithBackoff, pickViaServers } from "./utils";
 const PROTECTED_ROOMS_EVENT_TYPE = "org.matrix.mjolnir.protected_rooms";
 
 /**
@@ -50,7 +50,7 @@ export default class ProtectedRoomsConfig {
 
             let roomId = await this.client.resolveRoom(permalink.roomIdOrAlias);
             if (!joinedRooms.includes(roomId)) {
-                roomId = await this.client.joinRoom(permalink.roomIdOrAlias, permalink.viaServers);
+                roomId = await this.client.joinRoom(permalink.roomIdOrAlias, pickViaServers(permalink.viaServers));
             }
             this.explicitlyProtectedRooms.add(roomId);
         }
