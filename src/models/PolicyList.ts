@@ -39,7 +39,7 @@ import { MatrixSendClient } from "../MatrixEmitter";
 import AwaitLock from "await-lock";
 import { monotonicFactory } from "ulidx";
 import { Mjolnir } from "../Mjolnir";
-import { getJoinedRoomsWithBackoff } from "../utils";
+import { getJoinedRoomsWithBackoff, pickViaServers, serverNameFromAlias } from "../utils";
 
 /**
  * Account data event type used to store the permalinks to each of the policylists.
@@ -732,15 +732,15 @@ export class PolicyListManager {
             if (alias) {
                 const roomInformation = await this.mjolnir.client.lookupRoomAlias(alias);
                 roomId = permalink.roomIdOrAlias;
-                viaServers = roomInformation.residentServers;
+                viaServers = pickViaServers(roomInformation.residentServers, [serverNameFromAlias(alias)]);
             } else {
                 roomId = permalink.roomIdOrAlias;
-                viaServers = permalink.viaServers;
+                viaServers = pickViaServers(permalink.viaServers);
             }
         } else {
             const roomInfo = await this.mjolnir.client.lookupRoomAlias(permalink.roomIdOrAlias);
             roomId = roomInfo.roomId;
-            viaServers = roomInfo.residentServers;
+            viaServers = pickViaServers(roomInfo.residentServers, [serverNameFromAlias(permalink.roomIdOrAlias)]);
         }
 
         if (!joinedRooms.includes(roomId)) {
@@ -828,7 +828,8 @@ export class PolicyListManager {
                 continue;
             }
             if (!joinedRooms.includes(roomId)) {
-                await this.mjolnir.client.joinRoom(permalink.roomIdOrAlias, permalink.viaServers);
+                // Refs stored by older versions may contain every resident server, so cap them here.
+                await this.mjolnir.client.joinRoom(permalink.roomIdOrAlias, pickViaServers(permalink.viaServers));
             }
 
             await this.warnAboutUnprotectedPolicyListRoom(roomId);
