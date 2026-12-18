@@ -31,7 +31,6 @@ import { htmlEscape } from "../utils";
 import { ERROR_KIND_FATAL, ERROR_KIND_PERMISSION } from "../ErrorCache";
 import { RoomUpdateError } from "../models/RoomUpdateError";
 import { LocalAbuseReports } from "./LocalAbuseReports";
-import { NsfwProtection } from "./NsfwProtection";
 import { MentionSpam } from "./MentionSpam";
 import { MessageIsVideo } from "./MessageIsVideo";
 import { FirstMessageIsLink } from "./FirstMessageIsLink";
@@ -46,7 +45,6 @@ const PROTECTIONS: Protection[] = [
     new DetectFederationLag(),
     new JoinWaveShortCircuit(),
     new LocalAbuseReports(),
-    new NsfwProtection(),
     new MentionSpam(),
     new MessageIsVideo(),
     new FirstMessageIsLink(),
@@ -110,9 +108,6 @@ export class ProtectionManager {
             protection.settings[key].setValue(value);
         }
         if (protection.enabled) {
-            if (protection.name === "NsfwProtection") {
-                (protection as NsfwProtection).initialize();
-            }
             for (let roomId of this.mjolnir.protectedRoomsTracker.getProtectedRooms()) {
                 await protection.startProtectingRoom(this.mjolnir, roomId);
             }

@@ -190,7 +190,6 @@ export interface IConfig {
             authorization: string;
         };
     };
-    nsfwSensitivity: number;
 
     /**
      * Config options only set at runtime. Try to avoid using the objects
@@ -281,7 +280,6 @@ const defaultConfig: IConfig = {
             authorization: "",
         },
     },
-    nsfwSensitivity: 0.6,
     // Needed to make the interface happy.
     RUNTIME: {},
 };
