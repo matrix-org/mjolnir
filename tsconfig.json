@@ -11,6 +11,7 @@
         "noImplicitReturns": true,
         "noUnusedLocals": true,
         "target": "es2021",
+        "lib": ["es2022", "dom"],
         "noImplicitAny": true,
         "sourceMap": true,
         "strictNullChecks": true,

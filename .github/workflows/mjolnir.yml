@@ -21,10 +21,10 @@ jobs:
       with:
         persist-credentials: false
 
-    - name: Specifically use node 22 like in the readme.
+    - name: Specifically use node 24 like in the readme.
       uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
       with:
-        node-version: '22'
+        node-version: '24'
     - run: yarn install
     - run: yarn build
     - run: yarn lint
@@ -35,10 +35,10 @@ jobs:
     - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       with:
         persist-credentials: false
-    - name: Specifically use node 22 like in the readme.
+    - name: Specifically use node 24 like in the readme.
       uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
       with:
-        node-version: '22'
+        node-version: '24'
     - run: yarn install
     - run: yarn test
   integration:
@@ -51,7 +51,7 @@ jobs:
         persist-credentials: false
     - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
       with:
-        node-version: '22'
+        node-version: '24'
     - name: Fetch and build mx-tester (cached across runs)
       uses: baptiste0928/cargo-install@f204293d9709061b7bc1756fec3ec4e2cd57dec0
       with:
