@@ -44,6 +44,7 @@
     "@sentry/node": "^7.17.2",
     "@sentry/tracing": "^7.17.2",
     "@vector-im/matrix-bot-sdk": "^0.8.0-element.2",
+    "another-json": "^0.2.0",
     "await-lock": "^2.2.2",
     "axios": "^1.15.2",
     "config": "^3.3.8",
