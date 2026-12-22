@@ -708,7 +708,6 @@ export class PolicyListManager {
      */
     private async addPolicyList(roomId: string, roomRef: string): Promise<PolicyList> {
         const list = new PolicyList(roomId, roomRef, this.mjolnir.client);
-        this.mjolnir.ruleServer?.watch(list);
         await list.updateList();
         this.policyLists.push(list);
         this.mjolnir.protectedRoomsTracker.watchList(list);
@@ -775,7 +774,6 @@ export class PolicyListManager {
         const list = this.policyLists.find((b) => b.roomId === roomId) || null;
         if (list) {
             this.policyLists.splice(this.policyLists.indexOf(list), 1);
-            this.mjolnir.ruleServer?.unwatch(list);
             this.mjolnir.protectedRoomsTracker.unwatchList(list);
         }
 
