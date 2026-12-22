@@ -282,11 +282,6 @@ pollReports: false
 # should be printed to our managementRoom.
 displayReports: true
 
-# How sensitive the NsfwProtection should be, which determines if an image should be redacted. A number between 0 - .99,
-# with a lower number indicating greater sensitivity, possibly resulting in images being more aggressively flagged
-# and redacted as NSFW
-nsfwSensitivity: .6
-
 # Set this to true if the synapse this mjolnir is protecting is using Matrix Authentication Service for auth
 # If so, provide the base url and clientId + clientSecret needed to obtain a token from MAS - see
 # https://element-hq.github.io/matrix-authentication-service/index.html for more information about

@@ -363,6 +363,21 @@ describe("Test: ACL updates will batch when rules are added in succession.", fun
             // Give them a bit of a spread over time.
             await new Promise((resolve) => setTimeout(resolve, 10));
         }
+        // Wait for the listener that detects changes to ban lists to update every room before we call `syncLists` ourselves,
+        // otherwise we could not tell whether it was the listener (that we want to test!) or `syncLists` that applied the ACL.
+        const listenerDeadline = Date.now() + 30_000;
+        for (const room of protectedRooms) {
+            while (true) {
+                const roomAcl = await mjolnir.client.getRoomStateEvent(room, "m.room.server_acl", "");
+                if (roomAcl?.deny?.length > 0) {
+                    break;
+                }
+                if (Date.now() > listenerDeadline) {
+                    fail(`The policy list listener did not update the ACL in ${room}`);
+                }
+                await new Promise((resolve) => setTimeout(resolve, 100));
+            }
+        }
         // We do this because it should force us to wait until all the ACL events have been applied.
         // Even if that does mean the last few events will not go through batching...
         await mjolnir.protectedRoomsTracker.syncLists();
@@ -384,13 +399,12 @@ describe("Test: ACL updates will batch when rules are added in succession.", fun
                     events.forEach((event) => (event.type === "m.room.server_acl" ? (aclEventCount += 1) : null));
                 });
                 LogService.debug("PolicyListTest", `aclEventCount: ${aclEventCount}`);
-                // If there's less than two then it means the ACL was updated by this test calling `this.mjolnir!.syncLists()`
-                // and not the listener that detects changes to ban lists (that we want to test!).
+                // There is no lower limit because a fast homeserver can fit every rule into a single batch.
                 // It used to be 30, but it was too low, 70 seems better for CI.
                 equal(
-                    aclEventCount < 70 && aclEventCount > 2,
+                    aclEventCount < 70,
                     true,
-                    "We should have sent less than 70 ACL events to each room because they should be batched",
+                    `We should have sent less than 70 ACL events to each room because they should be batched, but sent ${aclEventCount}`,
                 );
             }),
         );
