@@ -49,7 +49,7 @@ export function htmlEscape(input: string): string {
  * The maximum number of servers to pass as `via`/`server_name` when joining a room or
  * building a permalink. Rooms can have hundreds of resident servers, and passing all
  * of them results in request URIs too long for reverse proxies (HTTP 414).
- * 
+ *
  * 5 should be more than enough redundancy to join a room (we only need one to be up).
  */
 export const MAX_VIA_SERVERS = 5;
