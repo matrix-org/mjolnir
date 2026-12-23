@@ -59,7 +59,7 @@ export class MASClient {
         const localpart = userId.substring(1, index);
 
         try {
-            const resp = await this.doRequest("get", `/api/admin/v1/users/by-username/${localpart}`);
+            const resp = await this.doRequest("GET", `/api/admin/v1/users/by-username/${localpart}`);
             return resp.data.id;
         } catch (error) {
             LogService.error("MAS client", `Error fetching MAS id for user ${userId}:`, error.message);
@@ -70,7 +70,7 @@ export class MASClient {
     public async deactivateMASUser(userId: string): Promise<void> {
         const MASId = await this.getMASUserId(userId);
         try {
-            await this.doRequest("post", `/api/admin/v1/users/${MASId}/deactivate`);
+            await this.doRequest("POST", `/api/admin/v1/users/${MASId}/deactivate`);
         } catch (error) {
             LogService.error("MAS client", `Error deactivating user ${userId} via MAS`, error.message);
             throw error;
@@ -80,7 +80,7 @@ export class MASClient {
     public async lockMASUser(userId: string): Promise<void> {
         const MASId = await this.getMASUserId(userId);
         try {
-            await this.doRequest("post", `/api/admin/v1/users/${MASId}/lock`);
+            await this.doRequest("POST", `/api/admin/v1/users/${MASId}/lock`);
         } catch (error) {
             LogService.error("MAS client", `Error locking user ${userId} via MAS:`, error.message);
             throw error;
@@ -90,7 +90,7 @@ export class MASClient {
     public async unlockMASUser(userId: string): Promise<void> {
         const MASId = await this.getMASUserId(userId);
         try {
-            await this.doRequest("post", `/api/admin/v1/users/${MASId}/unlock`);
+            await this.doRequest("POST", `/api/admin/v1/users/${MASId}/unlock`);
         } catch (error) {
             LogService.error("MAS client", `Error unlocking user ${userId} via MAS:`, error.message);
             throw error;
@@ -104,7 +104,7 @@ export class MASClient {
 
         let resp;
         try {
-            resp = await this.doRequest("get", path);
+            resp = await this.doRequest("GET", path);
         } catch (error) {
             LogService.error("MAS client", `Error determining if MAS user ${userId} is admin: `, error.message);
             throw error;

@@ -179,7 +179,7 @@ class PolicyList extends EventEmitter {
         createRoomOptions: RoomCreateOptions = {},
     ): Promise<string /* room id */> {
         // fetch default room version
-        const resp = await client.doRequest("get", "/_matrix/client/v3/capabilities");
+        const resp = await client.doRequest("GET", "/_matrix/client/v3/capabilities");
         const roomVersion = resp.capabilities["m.room_versions"].default;
         const powerLevels: { [key: string]: any } = {
             ban: 50,
