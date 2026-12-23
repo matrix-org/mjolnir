@@ -45,6 +45,46 @@ export function htmlEscape(input: string): string {
     );
 }
 
+/**
+ * The maximum number of servers to pass as `via`/`server_name` when joining a room or
+ * building a permalink. Rooms can have hundreds of resident servers, and passing all
+ * of them results in request URIs too long for reverse proxies (HTTP 414).
+ *
+ * 5 should be more than enough redundancy to join a room (we only need one to be up).
+ */
+export const MAX_VIA_SERVERS = 5;
+
+/**
+ * Reduce a list of candidate servers to a small, deduplicated set suitable for use as
+ * `via` servers when joining a room.
+ *
+ * @param servers The candidate servers, in order of preference (e.g. the `servers` returned by an alias lookup).
+ * @param preferred Servers to place first, if they appear in `servers` (e.g. the server of the alias used).
+ * @param limit The maximum number of servers to return.
+ */
+export function pickViaServers(
+    servers: string[],
+    preferred: (string | undefined)[] = [],
+    limit = MAX_VIA_SERVERS,
+): string[] {
+    const candidates = new Set(servers);
+    const result = new Set<string>();
+    const preferredCandidates = preferred.filter((s): s is string => s !== undefined && candidates.has(s));
+    for (const server of [...preferredCandidates, ...servers]) {
+        if (result.size >= limit) break;
+        result.add(server);
+    }
+    return [...result];
+}
+
+/**
+ * Get the server name portion of a room alias (e.g. `example.org` from `#room:example.org`).
+ */
+export function serverNameFromAlias(alias: string): string | undefined {
+    const idx = alias.indexOf(":");
+    return idx === -1 ? undefined : alias.substring(idx + 1);
+}
+
 export function setToArray<T>(set: Set<T>): T[] {
     const arr: T[] = [];
     for (const v of set) {
