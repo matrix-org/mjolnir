@@ -31,7 +31,6 @@ import { getJoinedRoomMembersWithBackoff, getJoinedRoomsWithBackoff, htmlEscape 
 import { ReportManager } from "./report/ReportManager";
 import { ReportPoller } from "./report/ReportPoller";
 import { WebAPIs } from "./webapis/WebAPIs";
-import RuleServer from "./models/RuleServer";
 import { ThrottlingQueue } from "./queues/ThrottlingQueue";
 import { getDefaultConfig, IConfig } from "./config";
 import { PolicyListManager } from "./models/PolicyList";
@@ -196,15 +195,7 @@ export class Mjolnir {
             await client.joinRoom(config.managementRoom);
         }
 
-        const ruleServer = config.web.ruleServer ? new RuleServer() : null;
-        const mjolnir = new Mjolnir(
-            client,
-            await client.getUserId(),
-            matrixEmitter,
-            managementRoomId,
-            config,
-            ruleServer,
-        );
+        const mjolnir = new Mjolnir(client, await client.getUserId(), matrixEmitter, managementRoomId, config);
         await mjolnir.managementRoomOutput.logMessage(
             LogLevel.INFO,
             "index",
@@ -220,8 +211,6 @@ export class Mjolnir {
         public readonly matrixEmitter: MatrixEmitter,
         public readonly managementRoomId: string,
         public readonly config: IConfig,
-        // Combines the rules from ban lists so they can be served to a homeserver module or another consumer.
-        public readonly ruleServer: RuleServer | null,
     ) {
         this.protectedRoomsConfig = new ProtectedRoomsConfig(client);
         this.policyListManager = new PolicyListManager(this);
@@ -326,7 +315,7 @@ export class Mjolnir {
         // Setup Web APIs
         console.log("Creating Web APIs");
         this.reportManager = new ReportManager(this);
-        this.webapis = new WebAPIs(this.reportManager, this.config, this.ruleServer, this);
+        this.webapis = new WebAPIs(this.reportManager, this.config, this);
         if (config.pollReports) {
             this.reportPoller = new ReportPoller(this, this.reportManager);
         }
