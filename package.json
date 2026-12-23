@@ -27,7 +27,7 @@
     "@types/js-yaml": "^4.0.5",
     "@types/jsdom": "^16.2.11",
     "@types/mocha": "^9.0.0",
-    "@types/node": "^22.0.0",
+    "@types/node": "^24.0.0",
     "@types/request": "^2.48.13",
     "@types/shell-quote": "1.7.1",
     "@types/simple-oauth2": "^5.0.7",
@@ -46,7 +46,7 @@
     "@vector-im/matrix-bot-sdk": "^0.8.0-element.2",
     "await-lock": "^2.2.2",
     "axios": "^1.21.0",
-    "config": "^3.3.8",
+    "config": "^3.3.12",
     "express": "^4.20",
     "html-to-text": "^8.0.0",
     "humanize-duration": "^3.27.1",
@@ -61,6 +61,6 @@
     "yaml": "^2.8.3"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.0.0"
   }
 }
