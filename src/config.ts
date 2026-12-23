@@ -182,9 +182,6 @@ export interface IConfig {
         abuseReporting: {
             enabled: boolean;
         };
-        ruleServer?: {
-            enabled: boolean;
-        };
         synapseHTTPAntispam: {
             enabled: boolean;
             authorization: string;
@@ -270,9 +267,6 @@ const defaultConfig: IConfig = {
         port: 8080,
         address: "localhost",
         abuseReporting: {
-            enabled: false,
-        },
-        ruleServer: {
             enabled: false,
         },
         synapseHTTPAntispam: {
